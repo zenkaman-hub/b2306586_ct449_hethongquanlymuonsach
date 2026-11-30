@@ -197,6 +197,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | `src/api/publisher.api.js` | Gọi nhóm endpoint `/api/publishers/*` | `getList()`, `getById()`, `create()`, `update()`, `updateStatus()`, `remove()` | Hoàn thành Chặng 2A |
 | `src/api/reader.api.js` | Gọi nhóm endpoint `/api/readers/*` | `getMe()`, `updateMe()`, `getList()`, `create()`, `update()`, `update*Status()`, `remove()` | Hoàn thành Chặng 2A |
 | `src/api/employee.api.js` | Gọi nhóm endpoint `/api/employees/*` | `getMe()`, `getList()`, `create()`, `update()`, `updateWorkStatus()`, `updateAccountStatus()`, `remove()` | Hoàn thành Chặng 2C |
+| `src/api/loan.api.js` | Gọi nhóm endpoint `/api/loans/*` | `getMyHistory()`, `getOverdueItems()`, `getList()`, `getById()`, `create()`, `returnBooks()`, `extendBook()`, `cancel()` | Hoàn thành Chặng 3 (1/5) |
 | `src/router/index.js` | Định tuyến 4 nhóm giao diện & Navigation Guards phân quyền 3 vai trò (`QUAN_TRI`, `THU_THU`, `DOC_GIA`) | `routes`, `router.beforeEach()` | Hoàn thành Chặng 1 |
 | `src/stores/auth.store.js` | Quản lý phiên đăng nhập, hồ sơ & getters phân quyền | `token`, `taiKhoan`, `hoSo`, `isAdmin`, `isStaff`, `isReader`, `isReaderRestricted`, `login()`, `register()`, `logout()` | Hoàn thành Chặng 1 |
 | `src/stores/toast.store.js` | Quản lý hàng đợi thông báo Toast toàn cục | `items`, `success()`, `error()`, `warning()`, `info()`, `remove()` | Hoàn thành Chặng 1 |
@@ -229,6 +230,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/librarian/` | `PublisherListView.vue` | Quản lý Nhà xuất bản (CRUD, đổi trạng thái, chặn xóa khi có sách tham chiếu BR-11) | `GET/POST/PUT/PATCH/DELETE /api/publishers` |
 | `views/librarian/` | `BookListView.vue` | Quản lý Đầu sách & Tồn kho (tách riêng Modal Sửa thông tin & Điều chỉnh tồn kho BR-12) | `GET/POST/PUT/PATCH/DELETE /api/books` |
 | `views/librarian/` | `ReaderListView.vue` | Quản lý Độc giả (tạo/sửa + 3 nút trạng thái: quyền mượn BR-04, khóa TK BR-03, hồ sơ BR-11) | `GET/POST/PUT/PATCH/DELETE /api/readers` |
+| `views/librarian/` | `LoanListView.vue` | Danh sách phiếu mượn & Tab sách đang quá hạn | `GET /api/loans`, `GET /api/loans/overdue-items` |
 | `views/admin/` | `EmployeeListView.vue` | Quản lý Nhân viên dành riêng cho `QUAN_TRI` (chống tự khóa/tự xóa/tự hạ quyền) | `GET/POST/PUT/PATCH/DELETE /api/employees` |
 | `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
 | `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |

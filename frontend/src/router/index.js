@@ -154,11 +154,10 @@ const routes = [
       {
         path: 'loans',
         name: 'staff.loans',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/LoanListView.vue'),
         meta: {
           title: 'Quản lý Phiếu mượn & Quá hạn',
           breadcrumbs: ['Nghiệp vụ mượn – trả', 'Danh sách phiếu mượn'],
-          stage: 'Chặng 3 — Quản lý Phiếu mượn',
         },
       },
       {
