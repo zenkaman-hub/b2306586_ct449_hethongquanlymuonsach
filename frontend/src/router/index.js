@@ -215,11 +215,10 @@ const routes = [
       {
         path: 'settings',
         name: 'admin.settings',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/admin/SettingsView.vue'),
         meta: {
           title: 'Cấu hình Thư viện',
           breadcrumbs: ['Quản trị hệ thống', 'Cấu hình Thư viện'],
-          stage: 'Chặng 4 — Cấu hình Thư viện (Admin)',
         },
       },
     ],
