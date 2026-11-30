@@ -181,11 +181,10 @@ const routes = [
       {
         path: 'fines',
         name: 'staff.fines',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/FineListView.vue'),
         meta: {
           title: 'Quản lý Khoản phạt',
           breadcrumbs: ['Nghiệp vụ mượn – trả', 'Quản lý khoản phạt'],
-          stage: 'Chặng 3 — Quản lý Khoản phạt',
         },
       },
       {
