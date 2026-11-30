@@ -193,6 +193,9 @@ b2306586_ct449_hethongquanlymuonsach/
 | `src/assets/theme.css` | Design System toàn cục theo `UI_DESIGN.md` (biến màu `#3C8DBC`, `#222D32`, button states, table admin) | CSS variables, `.admin-card`, `.table-admin`, `.btn-icon-sm` | Hoàn thành Chặng 1 |
 | `src/api/axios.js` | Axios instance, tự động gắn JWT Bearer token, xử lý lỗi `401` / `403 TAI_KHOAN_BI_KHOA` | `apiClient`, `TOKEN_KEY`, interceptors | Hoàn thành Chặng 1 |
 | `src/api/auth.api.js` | Gọi nhóm endpoint `/api/auth/*` | `login()`, `register()`, `getMe()`, `changePassword()`, `logout()` | Hoàn thành Chặng 1 |
+| `src/api/book.api.js` | Gọi nhóm endpoint `/api/books/*` | `getList()`, `getById()`, `create()`, `update()`, `adjustInventory()`, `updateStatus()`, `remove()` | Hoàn thành Chặng 2A |
+| `src/api/publisher.api.js` | Gọi nhóm endpoint `/api/publishers/*` | `getList()`, `getById()`, `create()`, `update()`, `updateStatus()`, `remove()` | Hoàn thành Chặng 2A |
+| `src/api/reader.api.js` | Gọi nhóm endpoint `/api/readers/*` | `getMe()`, `updateMe()`, `getList()`, `create()`, `update()`, `update*Status()`, `remove()` | Hoàn thành Chặng 2A |
 | `src/router/index.js` | Định tuyến 4 nhóm giao diện & Navigation Guards phân quyền 3 vai trò (`QUAN_TRI`, `THU_THU`, `DOC_GIA`) | `routes`, `router.beforeEach()` | Hoàn thành Chặng 1 |
 | `src/stores/auth.store.js` | Quản lý phiên đăng nhập, hồ sơ & getters phân quyền | `token`, `taiKhoan`, `hoSo`, `isAdmin`, `isStaff`, `isReader`, `isReaderRestricted`, `login()`, `register()`, `logout()` | Hoàn thành Chặng 1 |
 | `src/stores/toast.store.js` | Quản lý hàng đợi thông báo Toast toàn cục | `items`, `success()`, `error()`, `warning()`, `info()`, `remove()` | Hoàn thành Chặng 1 |
@@ -220,5 +223,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/auth/` | `LoginView.vue` | Đăng nhập (cả 3 vai trò), ẩn/hiện mật khẩu, xử lý khóa tài khoản (BR-03) | `POST /api/auth/login` |
 | `views/auth/` | `RegisterView.vue` | Đăng ký tài khoản + hồ sơ độc giả mới | `POST /api/auth/register` |
 | `views/auth/` | `ChangePasswordView.vue` | Đổi mật khẩu (dùng chung 3 vai trò) | `PUT /api/auth/change-password` |
+| `views/reader/` | `BookCatalogView.vue` | Tra cứu sách công khai & Độc giả (Lưới/Bảng, bộ lọc, Modal chi tiết sách) | `GET /api/books`, `GET /api/books/:id`, `GET /api/publishers` |
+| `views/reader/` | `MyProfileView.vue` | Xem & cập nhật hồ sơ cá nhân Độc giả | `GET /api/readers/me`, `PUT /api/readers/me` |
 | `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
 | `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |

@@ -41,18 +41,17 @@ const routes = [
       {
         path: 'books',
         name: 'public.books',
-        component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Tra cứu sách thư viện', stage: 'Chặng 2 — Tra cứu sách công khai' },
+        component: () => import('@/views/reader/BookCatalogView.vue'),
+        meta: { title: 'Tra cứu sách thư viện' },
       },
       {
         path: 'reader/books',
         name: 'reader.books',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/reader/BookCatalogView.vue'),
         meta: {
           requiresAuth: true,
           roles: ['DOC_GIA'],
           title: 'Tra cứu sách',
-          stage: 'Chặng 2 — Cổng Độc giả',
         },
       },
       {
@@ -80,12 +79,11 @@ const routes = [
       {
         path: 'reader/profile',
         name: 'reader.profile',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/reader/MyProfileView.vue'),
         meta: {
           requiresAuth: true,
           roles: ['DOC_GIA'],
           title: 'Hồ sơ cá nhân',
-          stage: 'Chặng 2 — Hồ sơ cá nhân Độc giả',
         },
       },
     ],

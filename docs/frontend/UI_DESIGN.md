@@ -149,7 +149,7 @@ Khách vãng lai chưa xác thực có thể tra cứu danh mục sách công kh
   - Checkbox toggle **"Chỉ hiển thị sách còn sẵn (`conSachKhaDung=true`)"**.
   - Nút **`Làm mới`** (`fa-rotate-right`) & nút chuyển đổi chế độ hiển thị **Lưới thẻ (`fa-grip`) / Bảng (`fa-list`)** (nút chế độ đang chọn có nền xanh `#3C8DBC` chữ trắng — hiệu ứng active toggle group).
 - **Danh sách Sách (Mặc định dạng Lưới thẻ 3–4 cột trên Desktop):**
-  - Mỗi thẻ sách (Card) hiển thị: `maSach` (nhãn xám nhỏ), `tenSach` (in đậm 2 dòng), `nguonGocTacGia`, `tenNXB`, `namXuatBan`, `donGia` (định dạng `VNĐ`), Badge tình trạng (`Còn X/Y quyển` màu xanh lá nếu `soQuyenKhaDung > 0`; `Tạm hết sách` màu đỏ nếu `=== 0`; `Tạm ngưng` màu vàng).
+  - Mỗi thẻ sách (Card) hiển thị: `maSach` (nhãn xám nhỏ), `tenSach` (in đậm 2 dòng), `nguonGocTacGia`, `tenNXB`, `namXuatBan`, nhãn nhẹ `Mượn miễn phí` và Badge tình trạng (`Còn X/Y quyển` màu xanh lá nếu `soQuyenKhaDung > 0`; `Tạm hết sách` màu đỏ nếu `=== 0`; `Tạm ngưng` màu vàng). **Không hiển thị Đơn giá / số tiền nổi bật ngoài thẻ hoặc bảng** (tránh gây hiểu nhầm là web bán/thuê sách); chỉ ghi nhỏ trong Modal chi tiết là *"Giá bìa (căn cứ bồi thường): ... ₫ · Mượn miễn phí"*.
   - Hover thẻ sách: Nổi nhẹ `translateY(-3px)`, đổ bóng `0 6px 16px rgba(0,0,0,0.08)`, viền đổi nhẹ sang `#3C8DBC`.
 - **Chi tiết nút bấm:**
 
@@ -337,7 +337,7 @@ Giao diện dành cho Thủ thư sử dụng **`StaffLayout`** được thiết 
 #### Màn hình 3.3: Quản lý Đầu sách & Tồn kho (`/staff/books` — `BookListView.vue`)
 - **API gọi:** `GET /api/books`, `POST /api/books`, `PUT /api/books/:id`, `PATCH /api/books/:id/inventory`, `PATCH /api/books/:id/status`, `DELETE /api/books/:id`.
 - **Thanh công cụ:** Ô tìm kiếm (`tuKhoa`), Dropdown `nhaXuatBanId`, Dropdown `trangThaiLuuThong`, Checkbox `conSachKhaDung`, nút **`Làm mới`**, nút **`+ Thêm mới`**.
-- **Cột bảng:** `STT` | `Mã sách` | `Tên sách & Tác giả` | `NXB & Năm XB` | `Đơn giá` | `Tồn kho` *(hiển thị gọn: Khả dụng `soQuyenKhaDung` / Tổng `tongSoQuyen`, kèm tooltip Đang mượn / Hư hỏng / Mất)* | `Lưu thông` (`StatusBadge`) | `Tác vụ`.
+- **Cột bảng:** `STT` | `Mã sách` | `Tên sách & Tác giả` | `NXB & Năm XB` | `Giá bìa` *(map với field `donGia` của Backend)* | `Tồn kho` *(hiển thị gọn: Khả dụng `soQuyenKhaDung` / Tổng `tongSoQuyen`, kèm tooltip Đang mượn / Hư hỏng / Mất)* | `Lưu thông` (`StatusBadge`) | `Tác vụ`.
 - **Danh sách Button & Tách riêng Modal (Bắt buộc theo nghiệp vụ):**
 
 | Nút bấm | Vị trí | Kiểu & Icon | Điều kiện / Ràng buộc | Hành vi |
