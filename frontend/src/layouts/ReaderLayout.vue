@@ -107,11 +107,11 @@ async function handleLogout() {
         <div class="d-flex align-items-center gap-2">
           <!-- Guest mode -->
           <template v-if="!authStore.isAuthenticated">
-            <RouterLink to="/login" class="btn btn-sm btn-outline-light">
-              <i class="fas fa-right-to-bracket me-1"></i>Đăng nhập
+            <RouterLink to="/login" class="btn btn-sm btn-outline-light px-3">
+              Đăng nhập
             </RouterLink>
-            <RouterLink to="/register" class="btn btn-sm btn-light text-primary fw-semibold">
-              <i class="fas fa-user-plus me-1"></i>Đăng ký
+            <RouterLink to="/register" class="btn btn-sm btn-light text-primary fw-semibold px-3">
+              Đăng ký
             </RouterLink>
           </template>
 

@@ -105,7 +105,7 @@ async function handleLogout() {
     <header class="staff-header">
       <RouterLink to="/staff/dashboard" class="staff-logo text-decoration-none">
         <i class="fas fa-book-atlas logo-icon"></i>
-        <span class="logo-text">THƯ VIỆN ADMIN</span>
+        <span class="logo-text">THƯ VIỆN</span>
       </RouterLink>
 
       <div class="staff-topbar d-flex align-items-center justify-content-between flex-grow-1 px-3">
@@ -135,7 +135,10 @@ async function handleLogout() {
             class="topbar-user-btn"
             @click="showUserDropdown = !showUserDropdown"
           >
-            <span class="topbar-avatar">{{ initials }}</span>
+            <i
+              class="fas"
+              :class="authStore.isAdmin ? 'fa-user-shield' : 'fa-user-tie'"
+            ></i>
             <span class="d-none d-md-inline fw-medium">{{ authStore.displayName }}</span>
             <StatusBadge
               type="vaiTro"
@@ -180,18 +183,7 @@ async function handleLogout() {
 
     <!-- Left Sidebar (#222D32) -->
     <aside class="staff-sidebar">
-      <!-- User Panel -->
-      <div class="sidebar-user-panel">
-        <div class="sidebar-avatar">{{ initials }}</div>
-        <div class="sidebar-user-info">
-          <div class="user-name text-truncate">{{ authStore.displayName }}</div>
-          <div class="user-status">
-            <span class="status-dot"></span> Online
-          </div>
-        </div>
-      </div>
-
-      <div class="sidebar-section-label">MAIN NAVIGATION</div>
+      <div class="sidebar-section-label">DANH MỤC QUẢN LÝ</div>
 
       <nav class="sidebar-menu">
         <!-- Dashboard -->

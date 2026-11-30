@@ -145,11 +145,10 @@ const routes = [
       {
         path: 'readers',
         name: 'staff.readers',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/ReaderListView.vue'),
         meta: {
           title: 'Quản lý Độc giả',
           breadcrumbs: ['Quản lý Độc giả'],
-          stage: 'Chặng 2 — Quản lý Độc giả',
         },
       },
       {
@@ -214,11 +213,10 @@ const routes = [
       {
         path: 'employees',
         name: 'admin.employees',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/admin/EmployeeListView.vue'),
         meta: {
           title: 'Quản lý Nhân viên',
           breadcrumbs: ['Quản trị hệ thống', 'Quản lý Nhân viên'],
-          stage: 'Chặng 2 — Quản lý Nhân viên (Admin)',
         },
       },
       {

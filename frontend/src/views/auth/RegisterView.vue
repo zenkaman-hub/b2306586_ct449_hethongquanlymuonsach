@@ -280,7 +280,7 @@ async function handleSubmit() {
         </div>
 
         <button type="submit" class="btn btn-primary w-100 py-2 mt-4" :disabled="loading">
-          <i class="fas me-1" :class="loading ? 'fa-spinner fa-spin' : 'fa-user-plus'"></i>
+          <i v-if="loading" class="fas fa-spinner fa-spin me-1"></i>
           {{ loading ? 'Đang đăng ký...' : 'Đăng ký tài khoản' }}
         </button>
       </form>
