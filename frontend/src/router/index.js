@@ -172,11 +172,10 @@ const routes = [
       {
         path: 'loans/:id',
         name: 'staff.loans.detail',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/LoanDetailView.vue'),
         meta: {
           title: 'Chi tiết phiếu mượn',
           breadcrumbs: ['Nghiệp vụ mượn – trả', 'Chi tiết phiếu mượn'],
-          stage: 'Chặng 3 — Chi tiết & Trả sách từng phần',
         },
       },
       {
