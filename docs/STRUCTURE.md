@@ -229,6 +229,8 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/auth/` | `ChangePasswordView.vue` | Đổi mật khẩu (dùng chung 3 vai trò) | `PUT /api/auth/change-password` |
 | `views/reader/` | `BookCatalogView.vue` | Tra cứu sách công khai & Độc giả (Lưới/Bảng, bộ lọc, Modal chi tiết sách) | `GET /api/books`, `GET /api/books/:id`, `GET /api/publishers` |
 | `views/reader/` | `MyProfileView.vue` | Xem & cập nhật hồ sơ cá nhân Độc giả | `GET /api/readers/me`, `PUT /api/readers/me` |
+| `views/reader/` | `MyLoansView.vue` | Lịch sử & chi tiết phiếu mượn cá nhân của Độc giả | `GET /api/loans/my-history` |
+| `views/reader/` | `MyFinesView.vue` | Khoản phạt cá nhân & tổng nợ phạt của Độc giả | `GET /api/fines/my-fines` |
 | `views/librarian/` | `PublisherListView.vue` | Quản lý Nhà xuất bản (CRUD, đổi trạng thái, chặn xóa khi có sách tham chiếu BR-11) | `GET/POST/PUT/PATCH/DELETE /api/publishers` |
 | `views/librarian/` | `BookListView.vue` | Quản lý Đầu sách & Tồn kho (tách riêng Modal Sửa thông tin & Điều chỉnh tồn kho BR-12) | `GET/POST/PUT/PATCH/DELETE /api/books` |
 | `views/librarian/` | `ReaderListView.vue` | Quản lý Độc giả (tạo/sửa + 3 nút trạng thái: quyền mượn BR-04, khóa TK BR-03, hồ sơ BR-11) | `GET/POST/PUT/PATCH/DELETE /api/readers` |

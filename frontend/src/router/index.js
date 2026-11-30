@@ -57,23 +57,21 @@ const routes = [
       {
         path: 'reader/loans',
         name: 'reader.loans',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/reader/MyLoansView.vue'),
         meta: {
           requiresAuth: true,
           roles: ['DOC_GIA'],
           title: 'Phiếu mượn của tôi',
-          stage: 'Chặng 3 — Lịch sử mượn trả Độc giả',
         },
       },
       {
         path: 'reader/fines',
         name: 'reader.fines',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/reader/MyFinesView.vue'),
         meta: {
           requiresAuth: true,
           roles: ['DOC_GIA'],
           title: 'Khoản phạt của tôi',
-          stage: 'Chặng 3 — Khoản phạt Độc giả',
         },
       },
       {
