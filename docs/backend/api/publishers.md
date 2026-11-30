@@ -1,6 +1,6 @@
 # Module Nhà xuất bản (`/api/publishers` hoặc `/api/nha-xuat-ban`)
 
-> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/API.md`](../API.md).
+> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/backend/API.md`](../API.md).
 
 ---
 
@@ -102,6 +102,6 @@
 ## 6. Xóa Nhà xuất bản
 - **Endpoint:** `DELETE /api/publishers/:id`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
-- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/backend/db.md`):**
   - Nếu có ít nhất 1 đầu sách trong collection `sach` đang tham chiếu `nhaXuatBanId` → **Cấm xóa vật lý**, trả về lỗi `409 NXB_DANG_CO_SACH_THAM_CHIEU` và yêu cầu chuyển sang `NGUNG_HOAT_DONG`.
   - Chỉ xóa vật lý khi `soDauSach === 0`.

@@ -1,6 +1,6 @@
 # Module Xác thực & Phân quyền (`/api/auth`)
 
-> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/API.md`](../API.md).
+> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/backend/API.md`](../API.md).
 
 ---
 

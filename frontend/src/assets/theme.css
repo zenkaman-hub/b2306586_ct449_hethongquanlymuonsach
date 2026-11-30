@@ -1,0 +1,244 @@
+/* Design System chuẩn theo docs/frontend/UI_DESIGN.md */
+
+:root {
+  --color-primary: #3c8dbc;
+  --color-primary-dark: #367fa9;
+  --color-primary-darker: #2b6688;
+  --sidebar-bg: #222d32;
+  --sidebar-dark: #1a2226;
+  --sidebar-submenu-bg: #2c3b41;
+  --sidebar-active-bg: #1e282c;
+  --sidebar-text: #b8c7ce;
+  --bg-canvas: #ecf0f5;
+  --bg-surface: #ffffff;
+  --color-success: #00a65a;
+  --color-success-dark: #008d4c;
+  --color-warning: #f39c12;
+  --color-warning-dark: #e08e0b;
+  --color-danger: #dd4b39;
+  --color-danger-dark: #d73925;
+  --color-info: #00c0ef;
+  --color-info-dark: #00acd6;
+  --color-admin: #605ca8;
+  --text-main: #2c3e50;
+  --text-muted: #6c757d;
+  --border-color: #dde2e6;
+  --sidebar-width: 230px;
+  --sidebar-collapsed-width: 56px;
+  --header-height: 50px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== BUTTONS & STATES ==================== */
+.btn {
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.18s ease-in-out;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-darker);
+  box-shadow: 0 2px 6px rgba(60, 141, 188, 0.35);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--color-primary-darker) !important;
+}
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(60, 141, 188, 0.35);
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  border-color: var(--color-success-dark);
+  color: #ffffff;
+}
+.btn-success:hover:not(:disabled) {
+  background-color: var(--color-success-dark);
+  box-shadow: 0 2px 6px rgba(0, 166, 90, 0.3);
+}
+
+.btn-warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning-dark);
+  color: #ffffff !important;
+}
+.btn-warning:hover:not(:disabled) {
+  background-color: var(--color-warning-dark);
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(243, 156, 18, 0.3);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger-dark);
+  color: #ffffff;
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--color-danger-dark);
+  box-shadow: 0 2px 6px rgba(221, 75, 57, 0.3);
+}
+
+.btn-info {
+  background-color: var(--color-info);
+  border-color: var(--color-info-dark);
+  color: #ffffff !important;
+}
+.btn-info:hover:not(:disabled) {
+  background-color: var(--color-info-dark);
+  color: #ffffff !important;
+}
+
+/* Nút icon vuông trong bảng (30x30px như mẫu Web Admin) */
+.btn-icon-sm {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.btn-icon-sm:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-icon-sm:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+}
+
+.btn-refresh {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  color: #495057;
+}
+.btn-refresh:hover:not(:disabled) {
+  background-color: #f1f3f5;
+  color: var(--color-primary);
+}
+
+/* ==================== CARD & TABLE ADMIN ==================== */
+.admin-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.table-admin {
+  margin-bottom: 0;
+  border-color: var(--border-color);
+}
+
+.table-admin thead th {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+  border-color: rgba(255, 255, 255, 0.2);
+  vertical-align: middle;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.table-admin tbody td {
+  vertical-align: middle;
+  padding: 9px 12px;
+}
+
+.table-admin tbody tr:hover {
+  background-color: #f0f7fc;
+}
+
+.table-admin tbody tr.row-selected {
+  background-color: #e3f2fd !important;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.table-admin tbody tr.row-overdue {
+  background-color: #fff5f5;
+}
+
+/* ==================== FORM INPUTS ==================== */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(60, 141, 188, 0.18);
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+}
+
+/* ==================== BADGES ==================== */
+.badge-admin {
+  background-color: var(--color-admin) !important;
+  color: #ffffff !important;
+}
+
+.badge-soft-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffe69c;
+}
+
+/* ==================== MODAL & ANIMATIONS ==================== */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-animate {
+  animation: fadeSlideDown 0.2s ease-out;
+}

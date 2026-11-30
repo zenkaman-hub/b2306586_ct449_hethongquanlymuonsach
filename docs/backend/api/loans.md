@@ -1,7 +1,7 @@
 # Module Quản lý Phiếu Mượn & Nghiệp vụ Trả Sách (`/api/loans` hoặc `/api/phieu-muon`)
 
 > **Base Endpoint:** `/api/loans` (hỗ trợ song song alias `/api/phieu-muon`)  
-> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/db.md`.
+> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/backend/db.md`.
 
 ---
 

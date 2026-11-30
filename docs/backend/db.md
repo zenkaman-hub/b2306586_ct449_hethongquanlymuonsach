@@ -325,7 +325,7 @@ Các nghiệp vụ cập nhật nhiều collection phải chạy trong `session.
 
 ## 6. Script khởi tạo CSDL (`database/khoi_tao_csdl.js`)
 
-Script khởi tạo 9 collection, `$jsonSchema` validator, toàn bộ index và bản ghi mặc định `cau_hinh_thu_vien` được tách riêng tại file [`database/khoi_tao_csdl.js`](../database/khoi_tao_csdl.js) để giữ tài liệu này gọn nhẹ. Script có tính **idempotent** (chạy lại nhiều lần không gây lỗi, tự tạo mới hoặc cập nhật validator và index).
+Script khởi tạo 9 collection, `$jsonSchema` validator, toàn bộ index và bản ghi mặc định `cau_hinh_thu_vien` được tách riêng tại file [`database/khoi_tao_csdl.js`](../../database/khoi_tao_csdl.js) để giữ tài liệu này gọn nhẹ. Script có tính **idempotent** (chạy lại nhiều lần không gây lỗi, tự tạo mới hoặc cập nhật validator và index).
 
 ## 7. Hướng dẫn chạy script khởi tạo CSDL
 

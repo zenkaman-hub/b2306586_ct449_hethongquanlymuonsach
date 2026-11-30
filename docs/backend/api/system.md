@@ -4,7 +4,7 @@
 > - Cấu hình thư viện: `/api/settings` (alias `/api/cau-hinh`)  
 > - Nhật ký hệ thống: `/api/audit-logs` (alias `/api/nhat-ky`)  
 > - Thống kê tổng quan: `/api/dashboard` (alias `/api/thong-ke`)  
-> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/db.md`.
+> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/backend/db.md`.
 
 ---
 

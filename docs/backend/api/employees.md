@@ -1,7 +1,7 @@
 # Module Quản lý Nhân viên (`/api/employees` hoặc `/api/nhan-vien`)
 
 > **Base Endpoint:** `/api/employees` (hỗ trợ song song alias `/api/nhan-vien`)  
-> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/db.md`.  
+> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/backend/db.md`.  
 > **Phân quyền:** Toàn bộ thao tác quản lý nhân viên chỉ dành cho **`QUAN_TRI`** (Mục 3.1, 3.2, 3.4 `docs/PROJECT.md`). Riêng `/me` cho phép cả `QUAN_TRI` và `THU_THU` xem hồ sơ nhân sự của chính mình.
 
 ---
@@ -123,7 +123,7 @@
 ## 6. Đổi trạng thái làm việc của Nhân viên (Soft Delete — BR-11 & BR-12)
 - **Endpoint:** `PATCH /api/employees/:id/work-status`
 - **Quyền truy cập:** `QUAN_TRI`
-- **Quy tắc nghiệp vụ (Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (Mục 5.2 `docs/backend/db.md`):**
   - Chuyển `trangThaiLamViec` giữa `DANG_LAM_VIEC` và `NGHI_VIEC`.
   - Không cho phép Quản trị viên tự chuyển chính mình sang `NGHI_VIEC` (`400 KHONG_THE_TU_KHOA_CHINH_MINH`).
   - Khi chuyển sang `NGHI_VIEC`, hệ thống **tự động khóa `tai_khoan` liên kết (`trangThai = "BI_KHOA"`)** và ghi `nhat_ky_he_thong` (`hanhDong = "KHOA_TAI_KHOAN"`).
@@ -161,7 +161,7 @@
 ## 8. Xóa Nhân viên
 - **Endpoint:** `DELETE /api/employees/:id`
 - **Quyền truy cập:** `QUAN_TRI`
-- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/backend/db.md`):**
   - Không cho phép Quản trị viên tự xóa chính mình (`400 KHONG_THE_TU_XOA_CHINH_MINH`).
   - **Cấm xóa vật lý** nếu nhân viên đã từng lập phiếu mượn, hủy phiếu, xác nhận trả sách, duyệt gia hạn, tạo/xử lý khoản phạt hoặc phát sinh nhật ký trong `nhat_ky_he_thong` → trả lỗi `409 NHAN_VIEN_DA_PHAT_SINH_GIAO_DICH` và hướng dẫn chuyển `trangThaiLamViec` sang `NGHI_VIEC`.
   - Chỉ xóa vật lý (cả `nhan_vien` và `tai_khoan` trong Transaction) khi nhân viên mới tạo nhầm và chưa từng thực hiện giao dịch nào.

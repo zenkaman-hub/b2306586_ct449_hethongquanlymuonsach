@@ -1,6 +1,6 @@
 # Module Sách & Quản lý Tồn kho (`/api/books` hoặc `/api/sach`)
 
-> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/API.md`](../API.md).
+> Xem quy ước Header, Response thành công/lỗi và tài khoản seed mẫu tại [`docs/backend/API.md`](../API.md).
 
 ---
 
@@ -116,7 +116,7 @@
 ## 5. Điều chỉnh số lượng tồn kho thủ công (Ghi `nhat_ky_he_thong` — BR-12)
 - **Endpoint:** `PATCH /api/books/:id/inventory`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
-- **Quy tắc nghiệp vụ (Mục 4.5 `docs/db.md` & Mục 5.10 `PROJECT.md`):**
+- **Quy tắc nghiệp vụ (Mục 4.5 `docs/backend/db.md` & Mục 5.10 `PROJECT.md`):**
   - Chỉ cho phép điều chỉnh khi thỏa bất biến: `tongSoQuyenMoi >= soQuyenDangMuon + soQuyenHuHongMoi`. Nếu vi phạm sẽ trả lỗi `400 VI_PHAM_BAT_BIEN_TON_KHO`.
   - Tự động tính lại: `soQuyenKhaDung = tongSoQuyenMoi - soQuyenDangMuon - soQuyenHuHongMoi`.
   - **Bắt buộc** phải có `lyDo` và tự động ghi 1 bản ghi vào `nhat_ky_he_thong` với `hanhDong = "DIEU_CHINH_SO_LUONG_SACH"`, lưu đầy đủ `duLieuTruoc`, `duLieuSau`, `nguoiThucHienId`, `vaiTroNguoiThucHien` và `lyDo`.
@@ -148,6 +148,6 @@
 ## 7. Xóa Đầu sách
 - **Endpoint:** `DELETE /api/books/:id`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
-- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/backend/db.md`):**
   - Nếu sách đang có `soQuyenDangMuon > 0` hoặc đã từng xuất hiện trong bất kỳ `phieu_muon.chiTietMuon` nào → **Cấm xóa vật lý**, trả lỗi `409 SACH_DA_PHAT_SINH_GIAO_DICH` và hướng dẫn chuyển `trangThaiLuuThong` sang `NGUNG_LUU_THONG`.
   - Chỉ cho phép xóa vật lý khi sách mới tạo nhầm và chưa từng tham gia bất kỳ phiếu mượn nào.

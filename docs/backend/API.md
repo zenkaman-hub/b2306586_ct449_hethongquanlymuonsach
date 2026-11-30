@@ -2,8 +2,8 @@
 
 > **Dự án:** WEBQUANLYMUONSACH — Website quản lý thư viện và nghiệp vụ mượn trả sách  
 > **Base URL mặc định:** `http://localhost:5000/api`  
-> **Chuẩn dữ liệu:** Toàn bộ tên trường (field) và giá trị Enum tuân thủ chuẩn tiếng Việt không dấu trong `docs/db.md`.  
-> **Lưu ý cho AI Agent:** Tài liệu chi tiết từng module được tách riêng trong `docs/api/`. Chỉ đọc đúng file module bạn đang làm để tiết kiệm ngữ cảnh và tránh xung đột khi nhiều Agent cùng cập nhật.
+> **Chuẩn dữ liệu:** Toàn bộ tên trường (field) và giá trị Enum tuân thủ chuẩn tiếng Việt không dấu trong `docs/backend/db.md`.  
+> **Lưu ý cho AI Agent:** Tài liệu chi tiết từng module được tách riêng trong `docs/backend/api/`. Chỉ đọc đúng file module bạn đang làm để tiết kiệm ngữ cảnh và tránh xung đột khi nhiều Agent cùng cập nhật.
 
 ---
 
@@ -58,20 +58,20 @@ Mọi lỗi từ hệ thống đều trả về định dạng JSON thống nh�
 
 ---
 
-## 3. Mục lục API theo Module (`docs/api/`)
+## 3. Mục lục API theo Module (`docs/backend/api/`)
 
 | STT | Module | Base Endpoint | Tài liệu chi tiết | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Xác thực & Phân quyền | `/api/auth` | [`docs/api/auth.md`](./api/auth.md) | Đã hoàn thành |
-| 2 | Nhà xuất bản | `/api/publishers` (alias `/api/nha-xuat-ban`) | [`docs/api/publishers.md`](./api/publishers.md) | Đã hoàn thành |
-| 3 | Sách & Quản lý Tồn kho | `/api/books` (alias `/api/sach`) | [`docs/api/books.md`](./api/books.md) | Đã hoàn thành |
-| 4 | Quản lý Độc giả | `/api/readers` (alias `/api/doc-gia`) | [`docs/api/readers.md`](./api/readers.md) | Đã hoàn thành |
-| 5 | Quản lý Nhân viên | `/api/employees` (alias `/api/nhan-vien`) | [`docs/api/employees.md`](./api/employees.md) | Đã hoàn thành |
-| 6 | Quản lý Mượn – Trả Sách | `/api/loans` (alias `/api/phieu-muon`) | [`docs/api/loans.md`](./api/loans.md) | Đã hoàn thành |
-| 7 | Quản lý Khoản Phạt & Bồi Thường | `/api/fines` (alias `/api/khoan-phat`) | [`docs/api/fines.md`](./api/fines.md) | Đã hoàn thành |
-| 8 | Cấu hình, Nhật ký Hệ thống & Dashboard | `/api/settings`, `/api/audit-logs`, `/api/dashboard` | [`docs/api/system.md`](./api/system.md) | Đã hoàn thành |
+| 1 | Xác thực & Phân quyền | `/api/auth` | [`docs/backend/api/auth.md`](./api/auth.md) | Đã hoàn thành |
+| 2 | Nhà xuất bản | `/api/publishers` (alias `/api/nha-xuat-ban`) | [`docs/backend/api/publishers.md`](./api/publishers.md) | Đã hoàn thành |
+| 3 | Sách & Quản lý Tồn kho | `/api/books` (alias `/api/sach`) | [`docs/backend/api/books.md`](./api/books.md) | Đã hoàn thành |
+| 4 | Quản lý Độc giả | `/api/readers` (alias `/api/doc-gia`) | [`docs/backend/api/readers.md`](./api/readers.md) | Đã hoàn thành |
+| 5 | Quản lý Nhân viên | `/api/employees` (alias `/api/nhan-vien`) | [`docs/backend/api/employees.md`](./api/employees.md) | Đã hoàn thành |
+| 6 | Quản lý Mượn – Trả Sách | `/api/loans` (alias `/api/phieu-muon`) | [`docs/backend/api/loans.md`](./api/loans.md) | Đã hoàn thành |
+| 7 | Quản lý Khoản Phạt & Bồi Thường | `/api/fines` (alias `/api/khoan-phat`) | [`docs/backend/api/fines.md`](./api/fines.md) | Đã hoàn thành |
+| 8 | Cấu hình, Nhật ký Hệ thống & Dashboard | `/api/settings`, `/api/audit-logs`, `/api/dashboard` | [`docs/backend/api/system.md`](./api/system.md) | Đã hoàn thành |
 
-*(Khi xây dựng module mới, tạo file `docs/api/<ten-module>.md` và thêm 1 dòng vào bảng trên.)*
+*(Khi xây dựng module mới, tạo file `docs/backend/api/<ten-module>.md` và thêm 1 dòng vào bảng trên.)*
 
 ---
 

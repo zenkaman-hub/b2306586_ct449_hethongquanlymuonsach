@@ -3,7 +3,7 @@
 > **Dự án:** WEBQUANLYMUONSACH — Website quản lý thư viện và nghiệp vụ mượn trả sách  
 > **Thư mục gốc:** `b2306586_ct449_hethongquanlymuonsach/`  
 > **Cập nhật lần cuối:** `2026-11-22`  
-> **Quy ước:** Mỗi khi thêm/sửa/xóa file hoặc hàm quan trọng, cần cập nhật lại bảng chú thích tương ứng trong tài liệu này. Toàn bộ tên collection, tên trường và giá trị Enum tuân thủ chuẩn tiếng Việt không dấu theo `docs/db.md`.
+> **Quy ước:** Mỗi khi thêm/sửa/xóa file hoặc hàm quan trọng, cần cập nhật lại bảng chú thích tương ứng trong tài liệu này. Toàn bộ tên collection, tên trường và giá trị Enum tuân thủ chuẩn tiếng Việt không dấu theo `docs/backend/db.md`.
 
 ---
 
@@ -42,7 +42,7 @@ b2306586_ct449_hethongquanlymuonsach/
 │       ├── config/             # Cấu hình kết nối DB, biến môi trường
 │       ├── constants/          # Các hằng số, Enum trạng thái và tên collection (enums.js)
 │       ├── middlewares/        # Xác thực (JWT), phân quyền (3 vai trò), xử lý lỗi chung
-│       ├── models/             # 9 Mongoose Schema & Model khớp với docs/db.md
+│       ├── models/             # 9 Mongoose Schema & Model khớp với docs/backend/db.md
 │       ├── routes/             # Định tuyến các endpoint RESTful API
 │       ├── controllers/        # Tiếp nhận request, gọi service, chuẩn hóa response
 │       ├── services/           # Chứa toàn bộ logic nghiệp vụ & transaction
@@ -77,7 +77,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | File / Thư mục | Vai trò / Mục đích | Ghi chú cập nhật |
 | :--- | :--- | :--- |
 | `AGENTS.md` | Điểm đọc đầu tiên, quy ước code & bảng định tuyến context cho AI Agent | Mới tạo (chống quá tải ngữ cảnh) |
-| `database/khoi_tao_csdl.js` | Script MongoDB khởi tạo 9 collection, `$jsonSchema` và indexes (idempotent) | Tách từ `docs/db.md` |
+| `database/khoi_tao_csdl.js` | Script MongoDB khởi tạo 9 collection, `$jsonSchema` và indexes (idempotent) | Tách từ `docs/backend/db.md` |
 | `docs/PROJECT.md` | Đặc tả nghiệp vụ, phân quyền 3 vai trò và quy tắc làm việc | Tài liệu gốc |
 | `docs/PLAN.md` | Kế hoạch chia task theo 3 ngày (D1, D2, D3) | Tài liệu gốc |
 | `docs/STRUCTURE.md` | Mô tả cấu trúc thư mục và danh mục file/hàm | Cập nhật liên tục |
@@ -104,7 +104,7 @@ b2306586_ct449_hethongquanlymuonsach/
 
 | Đường dẫn file | Chức năng chính | Các hàm / hằng số chính | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| `src/constants/enums.js` | Định nghĩa toàn bộ Enum (`UPPER_SNAKE_CASE` tiếng Việt không dấu) và tên 9 collection theo `docs/db.md` | `VAI_TRO`, `TRANG_THAI_TAI_KHOAN`, `PHAI`, `TRANG_THAI_QUYEN_MUON`, `TRANG_THAI_HO_SO_DOC_GIA`, `TRANG_THAI_LAM_VIEC`, `TRANG_THAI_NXB`, `TRANG_THAI_LUU_THONG_SACH`, `TRANG_THAI_PHIEU_MUON`, `TRANG_THAI_CHI_TIET_MUON`, `TINH_TRANG_KHI_TRA`, `LOAI_PHAT`, `TRANG_THAI_KHOAN_PHAT`, `HANH_DONG_NHAT_KY`, `CACH_CAP_TAI_KHOAN_DOC_GIA`, `MA_CAU_HINH`, `TEN_COLLECTION` | Hoàn thành D1-02 |
+| `src/constants/enums.js` | Định nghĩa toàn bộ Enum (`UPPER_SNAKE_CASE` tiếng Việt không dấu) và tên 9 collection theo `docs/backend/db.md` | `VAI_TRO`, `TRANG_THAI_TAI_KHOAN`, `PHAI`, `TRANG_THAI_QUYEN_MUON`, `TRANG_THAI_HO_SO_DOC_GIA`, `TRANG_THAI_LAM_VIEC`, `TRANG_THAI_NXB`, `TRANG_THAI_LUU_THONG_SACH`, `TRANG_THAI_PHIEU_MUON`, `TRANG_THAI_CHI_TIET_MUON`, `TINH_TRANG_KHI_TRA`, `LOAI_PHAT`, `TRANG_THAI_KHOAN_PHAT`, `HANH_DONG_NHAT_KY`, `CACH_CAP_TAI_KHOAN_DOC_GIA`, `MA_CAU_HINH`, `TEN_COLLECTION` | Hoàn thành D1-02 |
 
 ### 3.3. Middlewares (`middlewares/`)
 
@@ -186,27 +186,39 @@ b2306586_ct449_hethongquanlymuonsach/
 
 ## 4. Chú thích chi tiết: `frontend/`
 
-### 4.1. Cấu hình lõi (`api/`, `router/`, `stores/`, `utils/`)
+### 4.1. Cấu hình lõi (`api/`, `router/`, `stores/`, `utils/`, `assets/`)
 
 | Đường dẫn file | Chức năng chính | Các hàm / state / route quan trọng | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| `src/api/...` | *(VD: `axios.js` - cấu hình baseURL, gắn JWT token, bắt lỗi 401)* | `apiClient`, interceptors | `[Điền khi tạo file]` |
-| `src/router/index.js` | Định nghĩa route và kiểm tra quyền truy cập theo role | `router`, `beforeEach()` | Đã khởi tạo bởi Vue |
-| `src/stores/...` | *(VD: `auth.store.js` - lưu thông tin user, token, role)* | `user`, `token`, `login()`, `logout()` | `[Điền khi tạo file]` |
-| `src/utils/...` | Format ngày tháng, tiền tệ VND, mapping màu/nhãn trạng thái | `formatDate()`, `formatCurrency()` | `[Điền khi tạo file]` |
+| `src/assets/theme.css` | Design System toàn cục theo `UI_DESIGN.md` (biến màu `#3C8DBC`, `#222D32`, button states, table admin) | CSS variables, `.admin-card`, `.table-admin`, `.btn-icon-sm` | Hoàn thành Chặng 1 |
+| `src/api/axios.js` | Axios instance, tự động gắn JWT Bearer token, xử lý lỗi `401` / `403 TAI_KHOAN_BI_KHOA` | `apiClient`, `TOKEN_KEY`, interceptors | Hoàn thành Chặng 1 |
+| `src/api/auth.api.js` | Gọi nhóm endpoint `/api/auth/*` | `login()`, `register()`, `getMe()`, `changePassword()`, `logout()` | Hoàn thành Chặng 1 |
+| `src/router/index.js` | Định tuyến 4 nhóm giao diện & Navigation Guards phân quyền 3 vai trò (`QUAN_TRI`, `THU_THU`, `DOC_GIA`) | `routes`, `router.beforeEach()` | Hoàn thành Chặng 1 |
+| `src/stores/auth.store.js` | Quản lý phiên đăng nhập, hồ sơ & getters phân quyền | `token`, `taiKhoan`, `hoSo`, `isAdmin`, `isStaff`, `isReader`, `isReaderRestricted`, `login()`, `register()`, `logout()` | Hoàn thành Chặng 1 |
+| `src/stores/toast.store.js` | Quản lý hàng đợi thông báo Toast toàn cục | `items`, `success()`, `error()`, `warning()`, `info()`, `remove()` | Hoàn thành Chặng 1 |
+| `src/utils/constants.js` | Bản đồ ánh xạ toàn bộ Enum Backend → nhãn tiếng Việt có dấu & màu Badge | `ENUM_MAPS`, `VAI_TRO_MAP`, `TRANG_THAI_*_MAP`, `PHAI_OPTIONS` | Hoàn thành Chặng 1 |
+| `src/utils/format.js` | Format ngày tháng, tiền tệ VNĐ & chữ viết tắt Avatar | `formatDate()`, `formatDateTime()`, `formatCurrency()`, `getInitials()` | Hoàn thành Chặng 1 |
 
 ### 4.2. Layouts & Components (`layouts/`, `components/`)
 
 | Đường dẫn file | Chức năng giao diện | Props / Emits chính | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| `src/layouts/...` | *(VD: `AdminLayout.vue`, `ReaderLayout.vue`)* | `[Điền khi tạo file]` | `[Điền khi tạo file]` |
-| `src/components/...` | *(VD: `StatusBadge.vue`, `Pagination.vue`, `ConfirmModal.vue`)* | `[Điền khi tạo file]` | `[Điền khi tạo file]` |
+| `src/layouts/AuthLayout.vue` | Khung căn giữa cho Đăng nhập / Đăng ký | `<RouterView />` | Hoàn thành Chặng 1 |
+| `src/layouts/ReaderLayout.vue` | Khung Cổng Độc giả & Khách (Navbar active + Banner cảnh báo `BI_HAN_CHE` theo BR-04) | `<RouterView />` | Hoàn thành Chặng 1 |
+| `src/layouts/RoleBasedLayout.vue` | Layout chọn động `StaffLayout` (nếu `QUAN_TRI`/`THU_THU`) hoặc `ReaderLayout` (nếu `DOC_GIA`) cho `/change-password` | Tự động đọc `authStore.isStaff` | Đã bổ sung khi review |
+| `src/layouts/StaffLayout.vue` | Khung Quản trị Thủ thư & Admin (Sidebar tối Accordion active + Header `#3C8DBC` + Breadcrumb) | `<RouterView />`, ẩn menu `QUẢN TRỊ HỆ THỐNG` với `THU_THU` | Hoàn thành Chặng 1 |
+| `src/components/StatusBadge.vue` | Hiển thị Badge tiếng Việt theo Enum | Props: `type`, `value` | Hoàn thành Chặng 1 |
+| `src/components/PaginationBar.vue` | Thanh phân trang dùng chung cho mọi bảng | Props: `page`, `limit`, `totalItems`, `totalPages`; Emit: `change-page` | Hoàn thành Chặng 1 |
+| `src/components/ConfirmModal.vue` | Modal xác nhận thao tác (hỗ trợ ô nhập `lyDo` bắt buộc theo BR-12) | Props: `show`, `title`, `message`, `requireReason`, `loading`; Emits: `confirm`, `cancel` | Hoàn thành Chặng 1 |
+| `src/components/AlertToast.vue` | Hiển thị danh sách thông báo góc trên bên phải | Kết nối `useToastStore()` | Hoàn thành Chặng 1 |
+| `src/components/InputSearch.vue` | Ô tìm kiếm chuẩn có nút Tìm kiếm & Enter | Props: `modelValue`, `placeholder`, `loading`; Emits: `update:modelValue`, `submit` | Hoàn thành Chặng 1 |
 
 ### 4.3. Views theo vai trò (`views/`)
 
 | Nhóm thư mục | Đường dẫn file | Mô tả màn hình & chức năng | API sử dụng |
 | :--- | :--- | :--- | :--- |
-| `views/auth/` | `[VD: LoginView.vue]` | Đăng nhập hệ thống | `POST /api/auth/login` |
-| `views/admin/` | `[Điền khi tạo file]` | Quản lý nhân viên, cấu hình chính sách | `[Điền khi tạo file]` |
-| `views/librarian/` | `[Điền khi tạo file]` | Quản lý sách, NXB, độc giả, lập phiếu mượn/trả, phạt | `[Điền khi tạo file]` |
-| `views/reader/` | `[Điền khi tạo file]` | Tra cứu sách, xem lịch sử mượn & tiền phạt cá nhân | `[Điền khi tạo file]` |
+| `views/auth/` | `LoginView.vue` | Đăng nhập (cả 3 vai trò), ẩn/hiện mật khẩu, xử lý khóa tài khoản (BR-03) | `POST /api/auth/login` |
+| `views/auth/` | `RegisterView.vue` | Đăng ký tài khoản + hồ sơ độc giả mới | `POST /api/auth/register` |
+| `views/auth/` | `ChangePasswordView.vue` | Đổi mật khẩu (dùng chung 3 vai trò) | `PUT /api/auth/change-password` |
+| `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
+| `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |

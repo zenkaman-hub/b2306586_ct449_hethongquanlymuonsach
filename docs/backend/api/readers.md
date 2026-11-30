@@ -1,7 +1,7 @@
 # Module Quản lý Độc giả (`/api/readers` hoặc `/api/doc-gia`)
 
 > **Base Endpoint:** `/api/readers` (hỗ trợ song song alias `/api/doc-gia`)  
-> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/db.md`.
+> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/backend/db.md`.
 
 ---
 
@@ -174,7 +174,7 @@
 ## 9. Ngừng hoạt động hoặc Kích hoạt lại Hồ sơ Độc giả (Soft Delete — BR-11)
 - **Endpoint:** `PATCH /api/readers/:id/profile-status`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
-- **Quy tắc nghiệp vụ (Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (Mục 5.2 `docs/backend/db.md`):**
   - Chặn chuyển sang `NGUNG_HOAT_DONG` nếu độc giả vẫn còn sách đang mượn (`soSachDangMuon > 0`) hoặc còn nợ tiền phạt (`tongTienPhatChuaTra > 0`) → trả lỗi `409 DOC_GIA_CON_NGHIA_VU_CHUA_HOAN_TAT`.
   - Khi chuyển sang `NGUNG_HOAT_DONG`, hệ thống tự động khóa `tai_khoan` liên kết và ghi `nhat_ky_he_thong`.
 - **Request Body:**
@@ -191,6 +191,6 @@
 ## 10. Xóa Độc giả
 - **Endpoint:** `DELETE /api/readers/:id`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
-- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/db.md`):**
+- **Quy tắc nghiệp vụ (BR-11 & Mục 5.2 `docs/backend/db.md`):**
   - **Cấm xóa vật lý** nếu độc giả còn sách chưa trả (`soSachDangMuon > 0`), còn nợ phạt (`tongTienPhatChuaTra > 0`), hoặc đã từng phát sinh lịch sử trong `phieu_muon` / `khoan_phat` → trả lỗi `409 DOC_GIA_DA_PHAT_SINH_GIAO_DICH`.
   - Chỉ xóa vật lý (cả `doc_gia` và `tai_khoan` trong Transaction) khi hồ sơ vừa tạo nhầm và chưa có bất kỳ giao dịch nào.

@@ -3,7 +3,7 @@
 > **Dự án:** WEBQUANLYMUONSACH — Website quản lý thư viện và nghiệp vụ mượn trả sách  
 > **Stack Frontend:** Vue 3 (Composition API `<script setup>`) + Vite + Pinia + Vue Router + Axios  
 > **Thư mục làm việc:** `frontend/`  
-> **Mục đích:** Tài liệu điều hướng dành riêng cho các AI Agent xây dựng giao diện, giúp nắm ngay bức tranh tổng thể 8 module Backend, ánh xạ chính xác màn hình ↔ file đặc tả API (`docs/api/*.md`), tránh tự đoán tên field và tránh đọc quá tải tài liệu Backend/Database.
+> **Mục đích:** Tài liệu điều hướng dành riêng cho các AI Agent xây dựng giao diện, giúp nắm ngay bức tranh tổng thể 8 module Backend, ánh xạ chính xác màn hình ↔ file đặc tả API (`docs/backend/api/*.md`), tránh tự đoán tên field và tránh đọc quá tải tài liệu Backend/Database.
 
 ---
 

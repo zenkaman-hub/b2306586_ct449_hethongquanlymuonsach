@@ -1,7 +1,7 @@
 # Module Quản lý Khoản Phạt & Bồi Thường (`/api/fines` hoặc `/api/khoan-phat`)
 
 > **Base Endpoint:** `/api/fines` (hỗ trợ song song alias `/api/khoan-phat`)  
-> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/db.md`.
+> **Chuẩn dữ liệu:** Tên trường `camelCase` và Enum `UPPER_SNAKE_CASE` tiếng Việt không dấu theo `docs/backend/db.md`.
 
 ---
 
@@ -77,7 +77,7 @@
 - **Endpoint:** `PATCH /api/fines/:id/cancel`
 - **Quyền truy cập:** `QUAN_TRI`, `THU_THU`
 - **Quy tắc nghiệp vụ:**
-  - Theo **BR-11** & Mục 5.2 `docs/db.md`: Không xóa vật lý khoản phạt; dùng trạng thái `DA_HUY` kèm lý do và người xử lý.
+  - Theo **BR-11** & Mục 5.2 `docs/backend/db.md`: Không xóa vật lý khoản phạt; dùng trạng thái `DA_HUY` kèm lý do và người xử lý.
   - Chỉ cho phép hủy khi khoản phạt chưa thu tiền (`soTienDaThanhToan === 0`). Nếu đã thu một phần tiền, trả lỗi `409 KHOAN_PHAT_DA_THU_TIEN_KHONG_THE_HUY`.
   - **Bắt buộc** phải có `ghiChuXuLy` (hoặc `lyDo`).
   - Giảm `doc_gia.tongTienPhatChuaTra`, kiểm tra mở lại quyền mượn `DUOC_MUON` và ghi `nhat_ky_he_thong` (`hanhDong = "HUY_PHAT"`).
