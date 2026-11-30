@@ -163,11 +163,10 @@ const routes = [
       {
         path: 'loans/create',
         name: 'staff.loans.create',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/LoanCreateView.vue'),
         meta: {
           title: 'Lập phiếu mượn mới',
           breadcrumbs: ['Nghiệp vụ mượn – trả', 'Lập phiếu mượn mới'],
-          stage: 'Chặng 3 — Lập phiếu mượn',
         },
       },
       {
