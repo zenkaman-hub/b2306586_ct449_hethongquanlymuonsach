@@ -115,11 +115,10 @@ const routes = [
       {
         path: 'dashboard',
         name: 'staff.dashboard',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/DashboardView.vue'),
         meta: {
           title: 'Tổng quan thư viện',
           breadcrumbs: ['Tổng quan'],
-          stage: 'Chặng 4 — Dashboard thống kê',
         },
       },
       {

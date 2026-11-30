@@ -238,6 +238,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/librarian/` | `LoanCreateView.vue` | Lập phiếu mượn nhiều đầu sách (kiểm tra quyền mượn, nợ phạt, hạn mức sách) | `POST /api/loans`, `GET /api/readers`, `GET /api/books`, `GET /api/settings` |
 | `views/librarian/` | `LoanDetailView.vue` | Chi tiết phiếu mượn, trả sách từng phần (BR-08), gia hạn và hủy phiếu | `GET /api/loans/:id`, `POST /return`, `POST /extend`, `PATCH /cancel` |
 | `views/librarian/` | `FineListView.vue` | Quản lý khoản phạt (thu tiền toàn phần/một phần, miễn phạt, hủy phạt BR-12) | `GET /api/fines`, `POST /pay`, `PATCH /waive`, `PATCH /cancel` |
+| `views/librarian/` | `DashboardView.vue` | Dashboard thống kê tổng quan thư viện (4 KPI cards + hoạt động gần đây) | `GET /api/dashboard/summary` |
 | `views/admin/` | `EmployeeListView.vue` | Quản lý Nhân viên dành riêng cho `QUAN_TRI` (chống tự khóa/tự xóa/tự hạ quyền) | `GET/POST/PUT/PATCH/DELETE /api/employees` |
 | `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
 | `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |
