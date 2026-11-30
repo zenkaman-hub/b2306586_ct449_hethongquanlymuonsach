@@ -127,21 +127,19 @@ const routes = [
       {
         path: 'publishers',
         name: 'staff.publishers',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/PublisherListView.vue'),
         meta: {
           title: 'Quản lý Nhà xuất bản',
           breadcrumbs: ['Quản lý danh mục', 'Nhà xuất bản'],
-          stage: 'Chặng 2 — Quản lý Nhà xuất bản',
         },
       },
       {
         path: 'books',
         name: 'staff.books',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/librarian/BookListView.vue'),
         meta: {
           title: 'Quản lý Đầu sách & Tồn kho',
           breadcrumbs: ['Quản lý danh mục', 'Đầu sách & Tồn kho'],
-          stage: 'Chặng 2 — Quản lý Đầu sách & Tồn kho',
         },
       },
       {

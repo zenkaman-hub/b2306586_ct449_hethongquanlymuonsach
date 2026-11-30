@@ -225,5 +225,7 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/auth/` | `ChangePasswordView.vue` | Đổi mật khẩu (dùng chung 3 vai trò) | `PUT /api/auth/change-password` |
 | `views/reader/` | `BookCatalogView.vue` | Tra cứu sách công khai & Độc giả (Lưới/Bảng, bộ lọc, Modal chi tiết sách) | `GET /api/books`, `GET /api/books/:id`, `GET /api/publishers` |
 | `views/reader/` | `MyProfileView.vue` | Xem & cập nhật hồ sơ cá nhân Độc giả | `GET /api/readers/me`, `PUT /api/readers/me` |
+| `views/librarian/` | `PublisherListView.vue` | Quản lý Nhà xuất bản (CRUD, đổi trạng thái, chặn xóa khi có sách tham chiếu BR-11) | `GET/POST/PUT/PATCH/DELETE /api/publishers` |
+| `views/librarian/` | `BookListView.vue` | Quản lý Đầu sách & Tồn kho (tách riêng Modal Sửa thông tin & Điều chỉnh tồn kho BR-12) | `GET/POST/PUT/PATCH/DELETE /api/books` |
 | `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
 | `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |
