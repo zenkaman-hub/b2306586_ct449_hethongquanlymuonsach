@@ -241,5 +241,6 @@ b2306586_ct449_hethongquanlymuonsach/
 | `views/librarian/` | `DashboardView.vue` | Dashboard thống kê tổng quan thư viện (4 KPI cards + hoạt động gần đây) | `GET /api/dashboard/summary` |
 | `views/admin/` | `EmployeeListView.vue` | Quản lý Nhân viên dành riêng cho `QUAN_TRI` (chống tự khóa/tự xóa/tự hạ quyền) | `GET/POST/PUT/PATCH/DELETE /api/employees` |
 | `views/admin/` | `SettingsView.vue` | Cấu hình chính sách thư viện động dành riêng cho `QUAN_TRI` (bắt buộc `lyDo` BR-12) | `GET /api/settings`, `PUT /api/settings` |
+| `views/admin/` | `AuditLogListView.vue` | Tra cứu Nhật ký hệ thống bất biến & Modal so sánh Diff `duLieuTruoc`/`duLieuSau` | `GET /api/audit-logs`, `GET /api/audit-logs/:id` |
 | `views/errors/` | `ForbiddenView.vue`, `NotFoundView.vue` | Trang lỗi 403 không đủ quyền & 404 không tìm thấy | — |
 | `views/` | `PlaceholderView.vue` | Trang giữ chỗ cho các route Chặng 2–4 để kiểm thử Sidebar/Navbar active | — |

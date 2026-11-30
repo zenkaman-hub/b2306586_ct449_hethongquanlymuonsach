@@ -187,11 +187,10 @@ const routes = [
       {
         path: 'audit-logs',
         name: 'staff.audit-logs',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/admin/AuditLogListView.vue'),
         meta: {
           title: 'Nhật ký hệ thống',
           breadcrumbs: ['Nhật ký hệ thống'],
-          stage: 'Chặng 4 — Nhật ký hệ thống',
         },
       },
     ],
