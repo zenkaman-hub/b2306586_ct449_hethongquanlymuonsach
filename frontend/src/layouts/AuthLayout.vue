@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import authBg from '@/assets/backround.png'
+import authBg from '@/assets/backround.jpeg'
 </script>
 
 <template>
