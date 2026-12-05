@@ -34,7 +34,6 @@ app.get('/api/health', (req, res) => {
 // Xác thực & phân quyền
 app.use('/api/auth', authRoutes);
 
-// Các module nghiệp vụ (hỗ trợ cả đường dẫn tiếng Anh và tiếng Việt)
 app.use('/api/publishers', nhaXuatBanRoutes);
 app.use('/api/nha-xuat-ban', nhaXuatBanRoutes);
 

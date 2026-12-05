@@ -184,15 +184,6 @@ const routes = [
           breadcrumbs: ['Nghiệp vụ mượn – trả', 'Quản lý khoản phạt'],
         },
       },
-      {
-        path: 'audit-logs',
-        name: 'staff.audit-logs',
-        component: () => import('@/views/admin/AuditLogListView.vue'),
-        meta: {
-          title: 'Nhật ký hệ thống',
-          breadcrumbs: ['Nhật ký hệ thống'],
-        },
-      },
     ],
   },
 
@@ -218,6 +209,15 @@ const routes = [
         meta: {
           title: 'Cấu hình Thư viện',
           breadcrumbs: ['Quản trị hệ thống', 'Cấu hình Thư viện'],
+        },
+      },
+      {
+        path: 'audit-logs',
+        name: 'admin.audit-logs',
+        component: () => import('@/views/admin/AuditLogListView.vue'),
+        meta: {
+          title: 'Nhật ký hệ thống',
+          breadcrumbs: ['Quản trị hệ thống', 'Nhật ký hệ thống'],
         },
       },
     ],

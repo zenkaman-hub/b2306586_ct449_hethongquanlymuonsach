@@ -4,7 +4,6 @@ import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.store'
 import { useToastStore } from '@/stores/toast.store'
 import StatusBadge from '@/components/StatusBadge.vue'
-import { getInitials } from '@/utils/format'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,7 +21,6 @@ const openGroups = reactive({
   admin: true,
 })
 
-const initials = computed(() => getInitials(authStore.displayName))
 const pageTitle = computed(() => route.meta?.title || 'Quản trị thư viện')
 const breadcrumbs = computed(() => route.meta?.breadcrumbs || [])
 
@@ -305,17 +303,6 @@ async function handleLogout() {
           <span class="item-label">QUẢN LÝ ĐỘC GIẢ</span>
         </RouterLink>
 
-        <!-- Nhật ký hệ thống -->
-        <RouterLink
-          to="/staff/audit-logs"
-          class="sidebar-item"
-          title="Nhật ký hệ thống"
-          :class="{ 'is-active': isRouteActive('/staff/audit-logs') }"
-        >
-          <i class="fas fa-clock-rotate-left item-icon"></i>
-          <span class="item-label">NHẬT KÝ HỆ THỐNG</span>
-        </RouterLink>
-
         <!-- Group riêng cho QUAN_TRI -->
         <div
           v-if="authStore.isAdmin"
@@ -359,6 +346,19 @@ async function handleLogout() {
                 "
               ></i>
               <span>Cấu hình Thư viện</span>
+            </RouterLink>
+            <RouterLink
+              to="/admin/audit-logs"
+              class="sidebar-subitem"
+              :class="{ 'is-active': isRouteActive('/admin/audit-logs') }"
+            >
+              <i
+                class="sub-icon"
+                :class="
+                  isRouteActive('/admin/audit-logs') ? 'fas fa-circle-dot' : 'far fa-circle'
+                "
+              ></i>
+              <span>Nhật ký hệ thống</span>
             </RouterLink>
           </div>
         </div>

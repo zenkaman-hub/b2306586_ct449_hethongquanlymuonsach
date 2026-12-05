@@ -188,10 +188,10 @@ onMounted(loadSummary)
         </div>
       </div>
 
-      <!-- Hàng 3: 2 Bảng Hoạt động gần đây -->
+      <!-- Hàng 3: Hoạt động gần đây -->
       <div class="row g-3">
         <!-- Phiếu mượn mới nhất -->
-        <div class="col-lg-6">
+        <div :class="authStore.isAdmin ? 'col-lg-6' : 'col-12'">
           <div class="admin-card overflow-hidden h-100">
             <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
               <h2 class="h6 fw-bold mb-0">
@@ -239,14 +239,14 @@ onMounted(loadSummary)
           </div>
         </div>
 
-        <!-- Nhật ký hệ thống gần nhất -->
-        <div class="col-lg-6">
+        <!-- Nhật ký hệ thống gần nhất (chỉ QUAN_TRI) -->
+        <div v-if="authStore.isAdmin" class="col-lg-6">
           <div class="admin-card overflow-hidden h-100">
             <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
               <h2 class="h6 fw-bold mb-0">
                 <i class="fas fa-clock-rotate-left text-primary me-2"></i>Nhật ký hệ thống gần nhất
               </h2>
-              <RouterLink to="/staff/audit-logs" class="small text-decoration-none">
+              <RouterLink to="/admin/audit-logs" class="small text-decoration-none">
                 Xem tất cả &raquo;
               </RouterLink>
             </div>

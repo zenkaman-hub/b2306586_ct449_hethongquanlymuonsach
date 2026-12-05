@@ -19,19 +19,19 @@ settingsRouter.put(
   heThongController.capNhatCauHinh
 );
 
-// Nhật ký hệ thống (/api/audit-logs, /api/nhat-ky)
+// Nhật ký hệ thống (/api/audit-logs, /api/nhat-ky) - Chỉ dành riêng cho QUAN_TRI
 const auditLogsRouter = express.Router();
 auditLogsRouter.use(authenticate);
 
 auditLogsRouter.get(
   '/',
-  authorize(VAI_TRO.QUAN_TRI, VAI_TRO.THU_THU),
+  authorize(VAI_TRO.QUAN_TRI),
   heThongController.layDanhSachNhatKy
 );
 
 auditLogsRouter.get(
   '/:id',
-  authorize(VAI_TRO.QUAN_TRI, VAI_TRO.THU_THU),
+  authorize(VAI_TRO.QUAN_TRI),
   heThongController.layChiTietNhatKy
 );
 

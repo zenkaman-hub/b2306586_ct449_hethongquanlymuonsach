@@ -310,7 +310,8 @@ const layChiTietNhatKyHeThong = async (id) => {
 };
 
 // Thống kê tổng quan Dashboard cho quản trị và thủ thư
-const layThongKeDashboard = async () => {
+const layThongKeDashboard = async (user = null) => {
+  const laQuanTri = user?.vaiTro === VAI_TRO.QUAN_TRI;
   const dauNgayHomNay = duaVeDauNgay(new Date());
 
   // Đồng bộ trạng thái quá hạn trước khi thống kê
@@ -498,7 +499,7 @@ const layThongKeDashboard = async () => {
     },
     hoatDongGanDay: {
       phieuMuonMoiNhat,
-      nhatKyMoiNhat,
+      nhatKyMoiNhat: laQuanTri ? nhatKyMoiNhat : [],
     },
   };
 };

@@ -68,7 +68,7 @@ const layChiTietNhatKy = async (req, res, next) => {
 // GET /api/dashboard/summary - Lấy thống kê tổng quan dashboard
 const layThongKeDashboard = async (req, res, next) => {
   try {
-    const ketQua = await heThongService.layThongKeDashboard();
+    const ketQua = await heThongService.layThongKeDashboard(req.user);
 
     return res.status(200).json({
       success: true,
